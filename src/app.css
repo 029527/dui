@@ -1,0 +1,183 @@
+/* ═══════════════════════════════════════════════
+   DUI — Obsidian Terminal Theme
+   A refined, dark-first desktop tool aesthetic
+   ═══════════════════════════════════════════════ */
+
+:root {
+  --bg-base: #f6f7f9;
+  --bg-surface: #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-inset: #eceef2;
+  --bg-hover: #e8eaef;
+  --bg-selected: #d2e6f2;
+  --bg-selected-hover: #c0dcea;
+  --text: #1c1f26;
+  --text-secondary: #50566a;
+  --text-muted: #8c93a4;
+  --text-faint: #b0b6c4;
+  --border: #d8dce6;
+  --border-subtle: #e4e7ee;
+  --accent: #1488ac;
+  --accent-glow: rgba(20, 136, 172, 0.12);
+  --accent-text: #0e7a9e;
+  --remove: #b08520;
+  --remove-bg: rgba(176, 133, 32, 0.1);
+  --remove-hover: #9a7418;
+  --purge: #c44030;
+  --purge-bg: rgba(196, 64, 48, 0.08);
+  --purge-hover: #ae3528;
+  --purge-deep: #982030;
+  --purge-deep-bg: rgba(152, 32, 48, 0.08);
+  --purge-deep-hover: #841a28;
+  --success: #2d8a50;
+  --snap: #e95420;
+  --snap-bg: rgba(233, 84, 32, 0.10);
+  --deb: var(--accent);
+  --deb-bg: var(--accent-glow);
+  --scrollbar-thumb: #c8ccd6;
+  --scrollbar-hover: #a0a6b4;
+  --font-mono: "JetBrains Mono", "Fira Code", "Source Code Pro", "Ubuntu Mono", ui-monospace, monospace;
+  --font-ui: "Cantarell", "Noto Sans", "Ubuntu", system-ui, -apple-system, sans-serif;
+  --radius-sm: 3px;
+  --radius: 5px;
+  --radius-lg: 8px;
+  --transition: 120ms ease;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-base: #0e1117;
+    --bg-surface: #151920;
+    --bg-elevated: #1b1f28;
+    --bg-inset: #111419;
+    --bg-hover: #22262f;
+    --bg-selected: #15303f;
+    --bg-selected-hover: #1a3a4c;
+    --text: #c8cdd8;
+    --text-secondary: #7c839a;
+    --text-muted: #4e5468;
+    --text-faint: #353a48;
+    --border: #232830;
+    --border-subtle: #1d2128;
+    --accent: #4dbfe0;
+    --accent-glow: rgba(77, 191, 224, 0.08);
+    --accent-text: #4dbfe0;
+    --remove: #d4a040;
+    --remove-bg: rgba(212, 160, 64, 0.08);
+    --remove-hover: #c49030;
+    --purge: #e05545;
+    --purge-bg: rgba(224, 85, 69, 0.06);
+    --purge-hover: #d04535;
+    --purge-deep: #c83040;
+    --purge-deep-bg: rgba(200, 48, 64, 0.06);
+    --purge-deep-hover: #b82838;
+    --success: #40c070;
+    --snap: #e95420;
+    --snap-bg: rgba(233, 84, 32, 0.10);
+    --deb: var(--accent);
+    --deb-bg: var(--accent-glow);
+    --scrollbar-thumb: #2a2f38;
+    --scrollbar-hover: #3a4050;
+    --font-mono: "JetBrains Mono", "Fira Code", "Source Code Pro", "Ubuntu Mono", ui-monospace, monospace;
+    --font-ui: "Cantarell", "Noto Sans", "Ubuntu", system-ui, -apple-system, sans-serif;
+  }
+}
+
+/* ── Reset ── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #app {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  color: var(--text);
+  background: var(--bg-base);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-hover);
+}
+
+/* ── Base elements ── */
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 0;
+  font-family: var(--font-ui);
+  font-weight: 500;
+  transition: all var(--transition);
+  outline: none;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+input {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  outline: none;
+}
+
+input:focus-visible {
+  outline: none;
+}
+
+/* ── Animations ── */
+@keyframes pulse-soft {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ── Selection ── */
+::selection {
+  background: var(--accent-glow);
+  color: var(--accent-text);
+}
